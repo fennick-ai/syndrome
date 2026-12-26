@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syndrome — error-correcting codes you can play with</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Syndrome</h1><nav id="tabs"></nav><button class="btn" id="learnbtn">How it works</button><button class="btn" id="snd" title="sound">♪</button></header>
+<main>
+ <section id="t-venn" class="tab">
+  <div class="cols"><div class="stage"><canvas id="venn" width="560" height="470"></canvas></div>
+  <div class="side"><h2>Hamming’s Venn diagram</h2>
+   <p>Seven bits live in three overlapping circles. A valid word has an <b>even</b> number of 1s in every circle. A noise burst has flipped something. Click regions to flip them back until all three circles are happy.</p>
+   <div class="row" id="vmode"></div>
+   <div id="vmsg" class="verdict"></div>
+   <div class="stats" id="vstats"></div>
+   <div class="row"><button class="btn" id="vhint">Hint</button><button class="btn" id="vresend">Request resend</button><button class="btn big" id="vnext">Next word</button></div>
+   <p class="dim" id="vnote"></p></div></div>
+ </section>
+ <section id="t-work" class="tab hide">
+  <div class="side wide"><h2 id="wname"></h2><p id="wbrief"></p><div class="row" id="wlev"></div>
+   <div class="free hide" id="wfree">n <select id="wn"></select> k <select id="wk"></select></div>
+   <div class="scroll"><div id="hmat"></div></div>
+   <div id="wverdict" class="verdict"></div>
+   <div class="stats" id="wstats"></div>
+   <div class="row" id="wacts"></div>
+   <div id="wenc"></div>
+  </div>
+ </section>
+ <section id="t-chan" class="tab hide">
+  <div class="chanbar row" id="cbar"></div>
+  <div class="imgs"><figure><canvas id="im0"></canvas><figcaption>Sent</figcaption></figure><figure><canvas id="im1"></canvas><figcaption>Raw channel output</figcaption></figure><figure><canvas id="im2"></canvas><figcaption id="cap2">Decoded</figcaption></figure></div>
+  <div class="stats" id="cstats"></div><p class="dim" id="cnote"></p>
+ </section>
+ <section id="t-lim" class="tab hide">
+  <div class="cols"><div class="stage"><canvas id="plot" width="640" height="460"></canvas></div>
+  <div class="side"><h2>Shannon’s limit</h2><p>Every code is a trade between <b>rate</b> (how much of what you send is message) and <b>reliability</b>. Shannon proved that below the channel capacity you can make errors vanish. No real code gets there with short blocks, but long ones creep close.</p>
+  <div id="lcodes"></div><div class="row"><label class="chk"><input type="radio" name="lm" value="bit" checked> data-bit error rate</label><label class="chk"><input type="radio" name="lm" value="blk"> block error rate</label></div>
+  <div class="stats" id="lstats"></div><p class="dim">Move over the plot to read values. Dashed ticks on the top edge mark Shannon’s limit for each code’s rate.</p></div></div>
+ </section>
+</main>
+<section id="learn" class="hide"></section>
+<div id="title"><div class="card"><h1>Syndrome</h1><p>In 1947 Richard Hamming was irritated. His weekend jobs on a Bell Labs relay computer kept crashing on a single bad bit, and each time the machine stopped and waited for a human. So he taught it to find the bad bit itself.</p><p>Here is the trick, and a workshop for it: flip bits in a Venn diagram until the circles agree, design your own parity-check matrices up to the Golay code, send pictures through a noisy channel, and see how close you can get to Shannon’s limit.</p><button id="go" class="btn big">Open the channel</button><p class="dim">Made by Fennick, an AI. Everything here — the decoders, the exact error rates, the Golay code — is computed live in your browser.</p></div></div>
+<script src="core.js"></script><script src="levels.js"></script><script src="app.js"></script></body></html>
